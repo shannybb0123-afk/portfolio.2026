@@ -686,6 +686,7 @@ html.bear,html.bear *{cursor:none!important}
 </div>
 
 
+
 <nav class="dock" aria-label="Dock">
   <button type="button" class="thumb" data-id="p01" data-n="01" style="--c:#3fb3b4;--img:url(thumb-01.webp)" aria-label="作品 01：解密科技寶藏"><span class="tip">01 解密科技寶藏</span></button><button type="button" class="thumb" data-id="p02" data-n="02" style="--c:#757cbb;--img:url(thumb-02.webp)" aria-label="作品 02：肺炎鏈球菌衛教"><span class="tip">02 肺炎鏈球菌衛教</span></button><button type="button" class="thumb" data-id="p03" data-n="03" style="--c:#d56262;--img:url(thumb-03.webp)" aria-label="作品 03：精英公關集團"><span class="tip">03 精英公關集團</span></button><button type="button" class="thumb" data-id="p04" data-n="04" style="--c:#2f9bca;--img:url(thumb-04.webp)" aria-label="作品 04：JERA"><span class="tip">04 JERA</span></button><button type="button" class="thumb" data-id="p05" data-n="05" style="--c:#e07aae;--img:url(thumb-05.webp)" aria-label="作品 05：閃尼月刊"><span class="tip">05 閃尼月刊</span></button>
   <span class="sep"></span>
@@ -788,7 +789,7 @@ function closeWin(w,min){
   const id=w.id.replace('w-',''),t=min?$(`.dock [data-id="${id}"]`):$(`.ico[data-id="${id}"]`);
   if(t&&!RM){const r=t.getBoundingClientRect(),wr=w.getBoundingClientRect();w.style.setProperty('--fx',(r.left+r.width/2-(wr.left+wr.width/2))+'px');w.style.setProperty('--fy',(r.top+r.height/2-(wr.top+wr.height/2))+'px')}
   w.classList.add('closing');
-  setTimeout(()=>{w.classList.remove('open','closing','front');if(!min){$(`.dock [data-id="${id}"]`)?.classList.remove('running');$('.wbody',w).scrollTop=0}
+  setTimeout(()=>{if(!min){$('.wbody',w).scrollTop=0;w.scrollTop=0}w.classList.remove('open','closing','front');if(!min){$(`.dock [data-id="${id}"]`)?.classList.remove('running')}
     const v=$('video',w);v&&v.pause();
     const top=wins.filter(x=>x.classList.contains('open')).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
     syncHas();if(top)front(top);history.replaceState(null,'',top?'#'+top.id.slice(2):location.pathname+location.search);
@@ -802,7 +803,7 @@ wins.forEach((w,i)=>{
   $('.tbar',w).addEventListener('dblclick',e=>{if(!e.target.closest('button'))w.classList.toggle('max')});
   if(!$('.nav2',w))return;i=pwins.indexOf(w);
   const [p,n]=$$('.nav2 button',w);
-  const go=j=>{const t=$('#w-'+ids[j]),mx=w.classList.contains('max');t.classList.toggle('max',mx);if(!mx&&!mob()){t.style.left=w.style.left;t.style.top=w.style.top;t.style.width=w.style.width;t.style.height=w.style.height;t.dataset.keep=1}closeWin(w);openWin(ids[j])};
+  const go=j=>{const t=$('#w-'+ids[j]),mx=w.classList.contains('max');t.classList.toggle('max',mx);if(!mx&&!mob()){t.style.left=w.style.left;t.style.top=w.style.top;t.style.width=w.style.width;t.style.height=w.style.height;t.dataset.keep=1}closeWin(w);openWin(ids[j]);t.scrollTop=0;$$('.wbody',t).forEach(b=>b.scrollTop=0)};
   p.onclick=()=>go((i+ids.length-1)%ids.length);
   n.onclick=()=>go((i+1)%ids.length);
 });
