@@ -122,7 +122,14 @@ img{display:block;max-width:100%;height:auto}
 
 .result .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding-block:44px}
 .result .pill{background:var(--accent);color:#fff}
-.result p{margin:0;font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:.12em;color:var(--title);text-align:center}
+.result p{margin:0;font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:.12em;line-height:1.6;color:var(--title);text-align:center}
+.result p em{font-style:normal;font-weight:900;font-size:1.4em;letter-spacing:.06em;margin:0 .08em;background:linear-gradient(transparent 62%,color-mix(in srgb,currentColor 18%,transparent) 0)}
+.result p em.n{font-family:var(--f-num);font-size:1.6em;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.result p em{display:inline-block;background-repeat:no-repeat;background-size:100% 100%}
+.js .result p em{background-size:0% 100%;transform:translateY(.25em) scale(.85);opacity:.35;transition:background-size .7s cubic-bezier(.6,.1,.2,1) .45s,transform .5s cubic-bezier(.34,1.7,.5,1),opacity .35s ease}
+.js .result p.on em{background-size:100% 100%;transform:none;opacity:1}
+.js .result p.on em+em{transition-delay:.6s,.15s,.15s}
+@media (prefers-reduced-motion:reduce){.js .result p em{background-size:100% 100%;transform:none;opacity:1;transition:none}}
 
 /* 01 */
 #p01{--hero:#e1eddf;--band:#4cbdbe;--title:#484090;--accent:#4cbdbe;--soft:#e5e4eb;--strip:#ed7868}
@@ -371,7 +378,7 @@ body.os{overflow:hidden;background:#f7f1ea}
 .pnav{display:flex;justify-content:space-between;gap:16px;padding:28px 32px 40px;background:#fff}
 .pnav button{display:flex;align-items:center;gap:16px;min-width:0;max-width:48%;padding:12px 30px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--c);font:inherit;cursor:pointer;text-align:left;transition:background .2s,color .2s,transform .2s}
 .pnav .nx{margin-left:auto;justify-content:flex-end}
-.pnav .pv{justify-content:flex-start}
+.pnav .pv{justify-content:flex-start;opacity:.6}
 .win .prog{position:absolute;left:0;top:42px;bottom:0;width:6px;background:rgba(255,255,255,.6);z-index:5;pointer-events:none}
 .win .prog i{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 30%,transparent);transform:scaleY(0);transform-origin:top;border-radius:0 3px 3px 0;transition:transform .08s linear}
 .win.max .prog{top:42px}
@@ -550,7 +557,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   <div class="full zoom" style="--soft:#dfe0e7"><div class="zw"><img class="zb" src="01-process-base.webp" width="3600" height="2048" alt="貼文結構：解析產業痛點與現況、拆解穿戴步驟、帶出技術亮點與成效、加入吉祥物 CTA" loading="lazy"><img class="zt" src="01-process-text.webp" width="3600" height="2048" alt="" aria-hidden="true" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">懶人包式圖文</span><p>讓科技走入大眾生活！</p></div></div>
   <div class="full wall"><img src="01-wall.webp" width="3600" height="2055" alt="解密科技寶藏歷年貼文拼貼" loading="lazy"></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>獲選為年度公部門社群營運成功典範！</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>獲選為年度公部門社群營運<em>成功典範</em>！</p></div></div>
 </section>
   </div>
 </div>
@@ -588,7 +595,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
     <div role="listitem" style="background:#000;color:#fff">C 0　M 0　Y 0　K 100</div>
   </div>
   <div class="full sun" style="--soft:#e9e9e9"><div class="sw"><img src="02-poster-base.webp" width="2000" height="1126" alt="候診室牆面海報：別讓血清型3有機可乘" loading="lazy"><img class="ch" src="02-c-vil.webp" width="675" height="497" alt="" aria-hidden="true" loading="lazy" style="left:33.25%;top:30.5941%;width:21.0938%;transform-origin:45.89% 100.4%;animation:chbreathe 3.2s ease-in-out infinite"><img class="ch" src="02-c-lung.webp" width="447" height="451" alt="" aria-hidden="true" loading="lazy" style="left:53.5%;top:32.482%;width:13.9688%;transform-origin:65.55% 92.57%;animation:chsway 2.6s ease-in-out infinite alternate"><img class="ch" src="02-c-b0.webp" width="132" height="118" alt="" aria-hidden="true" loading="lazy" style="left:32.0938%;top:27.9845%;width:4.125%;transform-origin:49.62% 49.58%;animation:chfloat 3.4s ease-in-out -1.4s infinite alternate"><img class="ch" src="02-c-b1.webp" width="147" height="130" alt="" aria-hidden="true" loading="lazy" style="left:29.5312%;top:37.035%;width:4.5938%;transform-origin:49.32% 49.42%"><img class="ch" src="02-c-b2.webp" width="132" height="117" alt="" aria-hidden="true" loading="lazy" style="left:66.4688%;top:24.5419%;width:4.125%;transform-origin:49.62% 49.57%;animation:chfloat 4.4s ease-in-out -2.8s infinite alternate"><img class="ch" src="02-c-b3.webp" width="127" height="92" alt="" aria-hidden="true" loading="lazy" style="left:32.5625%;top:53.0816%;width:3.9688%;transform-origin:49.61% 61.41%;animation:chfloat 4.9s ease-in-out -3.5s infinite alternate"><img class="lt" src="02-light.webp" width="1984" height="1637" alt="" aria-hidden="true" loading="lazy"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>跳脫傳統醫療文宣的冰冷排版，成功將生硬衛教轉化為易讀教材</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>跳脫傳統醫療文宣的冰冷排版，成功將生硬衛教轉化為<em>易讀教材</em></p></div></div>
 </section>
   </div>
 </div>
@@ -629,7 +636,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   </div></div>
   <div class="strip"><div class="wrap"><span class="pill">AI 動態生成</span><p>解鎖新技能，讓 AI 動態在專案中完美落地</p></div></div>
   <div class="full zoom" style="--soft:#ecf3d5"><div class="zw"><img class="zb" src="03-carousel-base.webp" width="3600" height="2056" alt="三則精英公關貼文：以社群懶人包形式分享集團得獎案例、短影音開箱實習生日常、結合梗圖方式傳達集團價值" loading="lazy"><img class="zt" src="03-carousel-text.webp" width="3600" height="2056" alt="" aria-hidden="true" loading="lazy"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>社群互動大幅提升，互動率成長超過100%</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>社群互動大幅提升，互動率成長超過<em class="n">100%</em></p></div></div>
 </section>
 
 <!-- ============ 04、05 ============ -->
@@ -660,7 +667,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   <div class="full reveal" style="--soft:#fff" role="img" aria-label="手提 JERA 圖形塑膠袋，旁邊說明將 JERA 標準字以幾何圖形重新排列"><div class="rw"><img src="04-logo-bg.webp" width="2250" height="1279" alt="" loading="lazy"><img class="bag" src="04-logo-bag.webp" width="1163" height="618" alt="" loading="lazy" style="left:0;top:25.0977%;width:51.6889%"><img class="tx" src="04-logo-cap.webp" width="927" height="122" alt="" loading="lazy" style="left:50.4%;top:34.3237%;width:41.2%"><img class="gp" src="04-g0.webp" width="103" height="97" alt="" loading="lazy" style="--i:0;--x:-9vw;--y:4vw;--r:-140deg;left:61.2444%;top:57.7013%;width:4.5778%"><img class="gp" src="04-g1.webp" width="48" height="117" alt="" loading="lazy" style="--i:1;--x:7vw;--y:9vw;--r:120deg;left:63.7778%;top:47.6935%;width:2.1333%"><img class="gp" src="04-g2.webp" width="131" height="131" alt="" loading="lazy" style="--i:2;--x:-4vw;--y:10vw;--r:-75deg;left:68.4444%;top:47.8499%;width:5.8222%"><img class="gp" src="04-g3.webp" width="125" height="83" alt="" loading="lazy" style="--i:3;--x:10vw;--y:3vw;--r:160deg;left:68.6222%;top:58.7959%;width:5.5556%"><img class="gp" src="04-g4.webp" width="104" height="99" alt="" loading="lazy" style="--i:4;--x:-11vw;--y:7vw;--r:95deg;left:76.8%;top:47.6935%;width:4.6222%"><img class="gp" src="04-g5.webp" width="45" height="116" alt="" loading="lazy" style="--i:5;--x:5vw;--y:2vw;--r:-130deg;left:76.8%;top:56.2158%;width:2.0%"><img class="gp" src="04-g6.webp" width="132" height="132" alt="" loading="lazy" style="--i:6;--x:-6vw;--y:8vw;--r:70deg;left:82.6667%;top:54.9648%;width:5.8667%"><img class="gp" src="04-g7.webp" width="124" height="82" alt="" loading="lazy" style="--i:7;--x:9vw;--y:6vw;--r:-100deg;left:82.8889%;top:47.8499%;width:5.5111%"></div></div>
   <div class="swatches"><div style="--c:#2180ba">C 85　M 30　Y 5　K 0</div><div style="--c:#7f94a0">C 55　M 35　Y 30　K 0</div></div>
   <div class="full zoom" style="--soft:#cbe8ea"><div class="zw"><img class="zb" src="04-bags.webp" width="2250" height="1284" alt="白色與湖水綠兩款 JERA 圖形紙袋" loading="lazy"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>提案獲得客戶肯定，順利定案並投入製作</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>提案獲得<em>客戶肯定</em>，順利定案並投入製作</p></div></div>
 </section>
   </div>
 </div>
@@ -691,7 +698,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   <div class="full" style="--soft:#fbe9f1"><div class="kw"><img src="05-collage.webp" width="2250" height="1280" alt="閃尼月刊歷期 Instagram 貼文拼貼：旅程記錄、人物介紹、打工換宿日記等" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">內容企劃</span><p>發想多元主題企劃，以圖文記錄生活大小事，創造互動與共鳴</p></div></div>
   <div class="full duo" style="--soft:#fbe9f1"><div class="dw" role="img" aria-label="貼文與四格漫畫展示，旁邊列出三大企劃主題：深度體驗與旅程記錄、路上觀察創作、月刊式生活誌"><img src="05-show-base.webp" width="2250" height="1282" alt="" loading="lazy"><img class="dl" src="05-show-l.webp" width="2250" height="1282" alt="" loading="lazy" style="left:0;top:0;width:100%"><img class="dr" src="05-show-r.webp" width="625" height="1141" alt="" loading="lazy" style="left:72.2222%;top:0;width:27.7778%"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>單篇最高破萬觀看、27.7%互動率，<br class="m">粉絲黏著度與回訪率高</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>單篇最高<em>破萬觀看</em>、<em class="n">27.7%</em>互動率，<br class="m">粉絲黏著度與回訪率高</p></div></div>
 </section>
   </div>
 </div>
@@ -896,6 +903,14 @@ const lb=()=>{b.textContent=v.muted?'🔇 點擊開啟聲音':'🔊 點擊關閉
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}else{v.pause();v.muted=true;lb()}}),{threshold:0}).observe(document.querySelector('.xmas'));})();
 
 
+
+(()=>{const ps=[...document.querySelectorAll('.result p')];if(!ps.length)return;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ns=ps.flatMap(p=>[...p.querySelectorAll('em.n')]).map(e=>{const t=e.textContent,m=t.match(/[\d.]+/),v=parseFloat(m[0]),d=(m[0].split('.')[1]||'').length;return{e,t,m:m[0],v,d,raf:0}});
+const count=(p,on)=>ns.filter(n=>p.contains(n.e)).forEach(n=>{cancelAnimationFrame(n.raf);n.e.style.minWidth='';if(on&&!rm){n.e.textContent=n.t;n.e.style.minWidth=n.e.getBoundingClientRect().width+'px'}if(!on||rm){n.e.textContent=n.t;return}const t0=performance.now(),D=1100;const f=now=>{const k=Math.min(1,(now-t0)/D),q=1-Math.pow(1-k,3);n.e.textContent=n.t.replace(n.m,(n.v*q).toFixed(n.d));if(k<1)n.raf=requestAnimationFrame(f)};n.raf=requestAnimationFrame(f)});
+if(!('IntersectionObserver' in window)){ps.forEach(p=>p.classList.add('on'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;if(e.intersectionRatio>=.6||(e.isIntersecting&&e.boundingClientRect.height>e.rootBounds?.height*.6)){if(!p.classList.contains('on')){p.classList.add('on');count(p,true)}}else if(e.intersectionRatio===0){p.classList.remove('on');count(p,false)}}),{threshold:[0,.6]});
+ps.forEach(p=>io.observe(p));})();
 </script>
 </body>
 </html>
