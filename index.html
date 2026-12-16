@@ -370,7 +370,8 @@ body.os{overflow:hidden;background:#f7f1ea}
 .win .nav2{display:none!important}
 .pnav{display:flex;justify-content:space-between;gap:16px;padding:28px 32px 40px;background:#fff}
 .pnav button{display:flex;align-items:center;gap:16px;min-width:0;max-width:48%;padding:12px 30px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--c);font:inherit;cursor:pointer;text-align:left;transition:background .2s,color .2s,transform .2s}
-.pnav .nx{margin-left:auto}
+.pnav .nx{margin-left:auto;justify-content:flex-end}
+.pnav .pv{justify-content:flex-start}
 .win .prog{position:absolute;left:0;top:42px;bottom:0;width:6px;background:rgba(255,255,255,.6);z-index:5;pointer-events:none}
 .win .prog i{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 30%,transparent);transform:scaleY(0);transform-origin:top;border-radius:0 3px 3px 0;transition:transform .08s linear}
 .win.max .prog{top:42px}
@@ -385,7 +386,7 @@ body:not(.looped) .pnav .pv.first{display:none}
 .pnav b{font-size:18px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pnav button:hover,.pnav button:focus-visible{transform:translateY(-2px);outline:none}
 .pnav button:hover,.pnav button:focus-visible{background:var(--c);color:#fff}
-@media (max-width:760px){.pnav{padding:20px 14px 28px;gap:10px}.pnav button{padding:10px 18px;gap:11px}.pnav .ch{width:12px;height:12px;border-width:3.5px 3.5px 0 0}.pnav .pv .ch{margin-left:4px}.pnav .nx .ch{margin-right:4px}.pnav .nx.re .ch{font-size:24px;margin:0}.pnav button{flex:0 1 50%;max-width:50%;padding:10px 14px;gap:9px}.pnav b{font-size:12.5px;letter-spacing:.02em}.pnav small{font-size:11px}.pnav b{font-size:14px}.pnav small{font-size:11.5px}}
+@media (max-width:760px){.pnav{padding:20px 14px 28px;gap:10px}.pnav button{padding:10px 18px;gap:11px}.pnav .ch{width:12px;height:12px;border-width:3.5px 3.5px 0 0}.pnav .pv .ch{margin-left:4px}.pnav .nx .ch{margin-right:4px}.pnav .nx.re .ch{font-size:24px;margin:0}.pnav button{flex:0 1 50%;max-width:50%;padding:10px 13px;gap:8px}.pnav b{font-size:12px;letter-spacing:0}.pnav small{font-size:11px}.pnav b{font-size:14px}.pnav small{font-size:11.5px}}
 .classic .pnav{display:none}
 .win .nav2 button{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .win .nav2 button:hover,.win .nav2 button:focus-visible{background:#fff;color:var(--c);outline:none}
