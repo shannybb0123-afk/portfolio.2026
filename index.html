@@ -203,7 +203,7 @@ img{display:block;max-width:100%;height:auto}
 .xmas .stage{position:relative;width:128.6%;margin:-13.1% 0 -15.9% 0}
 .js .xmas .stage{opacity:0;transition:opacity .5s ease}
 .js .xmas .stage.ready{opacity:1}
-.xmas .screen{position:absolute;left:42.75%;top:23.1%;width:14.7%;height:47.3%;object-fit:cover;border-radius:12%/5.6%;background:#000;cursor:pointer}
+.xmas .screen{position:absolute;left:42.75%;top:23.1%;width:14.7%;height:47.3%;object-fit:cover;border-radius:12%/5.6%;background:#000}
 .xmas .sound{position:absolute;left:50%;top:72%;transform:translateX(-50%);border:0;border-radius:999px;padding:4px 12px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:clamp(11px,1vw,13px);cursor:pointer;white-space:nowrap}
 .xmas .sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .carousel img.c{max-width:1400px;width:100%;margin:0 auto}
@@ -497,8 +497,8 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
 .ico.dragging .book{transform:scale(1.08) rotate(-4deg)}
 @media (max-width:760px){.ico .book{width:84px;height:59px;margin:19px 0 6px}}
 .book-win{width:min(1100px,calc(100vw - 60px))}
-.book-win .wbody{overflow:hidden;background:#0d0d0d}
-.book-win iframe{display:block;width:100%;height:100%;border:0}
+.book-win .wbody{overflow:hidden;background:#0d0d0d;display:flex;flex-direction:column}.book-win .wbody{position:relative}.book-win .pnav{position:absolute;left:0;right:0;bottom:40px;background:transparent;padding:0 32px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.book-win .pnav button{pointer-events:auto;background:rgba(13,13,13,.75)}.book-win.at-end .pnav{opacity:1;visibility:visible}@media (max-width:760px){.book-win .pnav{bottom:76px;padding:0 14px}}.book-win .pnav button{color:#f1eee9;border-color:#e2574f}.book-win .pnav button:hover,.book-win .pnav button:focus-visible{background:#e2574f;color:#fff}.book-win .prog{display:none}
+.book-win iframe{display:block;width:100%;flex:1;min-height:0;border:0}
 @media (min-width:761px){.win .band .meta,.win .band .right p{font-size:20px;line-height:1.75}.win .band h3{font-size:22px}}
 .os-menubar .logo .av{width:18px;height:18px;flex:none;display:block}
 
@@ -533,7 +533,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
     <button type="button" class="ico drag" data-id="p03" style="--c:#d56262;left:82.1%;top:70.3%" aria-label="打開作品 03：精英公關集團｜社群維運"><span class="folder" aria-hidden="true"><span class="back"></span><span class="peek" style="background-image:url(thumb-03.webp)"></span><span class="front"><b>03</b></span></span><span class="cap">精英公關集團<span>社群維運</span></span></button>
     <button type="button" class="ico drag" data-id="p04" style="--c:#2f9bca;left:66.5%;top:15.4%" aria-label="打開作品 04：JERA｜永續周邊設計"><span class="folder" aria-hidden="true"><span class="back"></span><span class="peek" style="background-image:url(thumb-04.webp)"></span><span class="front"><b>04</b></span></span><span class="cap">JERA<span>永續周邊設計</span></span></button>
     <button type="button" class="ico drag" data-id="p05" style="--c:#e07aae;left:66.8%;top:41.8%" aria-label="打開作品 05：閃尼月刊｜獨立生活誌"><span class="folder" aria-hidden="true"><span class="back"></span><span class="peek" style="background-image:url(thumb-05.webp)"></span><span class="front"><b>05</b></span></span><span class="cap">閃尼月刊<span>獨立生活誌</span></span></button>
-    <button type="button" class="ico drag" data-id="book" style="--c:#f0955a;left:66.8%;top:70.2%" aria-label="打開攝影誌 Outsider"><span class="folder" aria-hidden="true"><span class="back"></span><span class="peek" style="background-image:url(book-cover.webp)"></span><span class="front"><b>06</b></span></span><span class="cap">Outsider<span>攝影誌</span></span></button>
+    <button type="button" class="ico drag" data-id="book" style="--c:#f0955a;left:66.8%;top:70.2%" aria-label="打開攝影小誌 Outsider"><span class="folder" aria-hidden="true"><span class="back"></span><span class="peek" style="background-image:url(book-cola-peek.webp);background-position:center top"></span><span class="front"><b>06</b></span></span><span class="cap">Outsider<span>攝影小誌</span></span></button>
     
     <div class="me drag" id="me" style="left:3.6%;top:38.6%"><img class="me-photo" draggable="false" src="me.webp" width="623" height="1000" alt="Shanny 的照片"><div class="note" id="note" role="note">
       <h1>嗨！我是 Shanny</h1>
@@ -636,8 +636,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   <div class="xmas"><div class="inner">
     <div class="stage">
       <img src="03-xmas.webp" width="2000" height="1333" alt="手持手機播放 AI 聖誕動態賀卡" decoding="async">
-      <video class="screen" src="03-xmas-card.mp4" poster="03-xmas-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI 聖誕動態賀卡影片，點一下開關聲音"></video>
-      <button class="sound" type="button" aria-pressed="false">🔇 點擊開啟聲音</button>
+      <video class="screen" src="03-xmas-card.mp4" poster="03-xmas-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI 聖誕動態賀卡影片（靜音播放）"></video>
     </div>
     <div class="txt">
       <h3>【AI 聖誕節賀卡】</h3>
@@ -684,7 +683,7 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
   </div>
 </div>
 <div class="win" id="w-p05" role="dialog" aria-label="作品 05：閃尼月刊｜獨立生活誌" style="--c:#e07aae">
-  <div class="tbar"><div class="lights"><button type="button" aria-label="關閉"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6l4.8 4.8M7.4 2.6L2.6 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="縮小到 Dock"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="放大"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2h4.4L2 6.4z M8 8H3.6L8 3.6z" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"/></svg></button></div><div class="ttl"><b>05</b>閃尼月刊｜獨立生活誌</div><div class="nav2"><button type="button" aria-label="Prev 上一件">‹<span> Prev</span></button><button type="button" aria-label="Back to 01 回到第一件">↺<span> Back to 01</span></button></div></div>
+  <div class="tbar"><div class="lights"><button type="button" aria-label="關閉"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6l4.8 4.8M7.4 2.6L2.6 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="縮小到 Dock"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="放大"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2h4.4L2 6.4z M8 8H3.6L8 3.6z" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"/></svg></button></div><div class="ttl"><b>05</b>閃尼月刊｜獨立生活誌</div><div class="nav2"><button type="button" aria-label="Prev 上一件">‹<span> Prev</span></button><button type="button" aria-label="Next 下一件"><span>Next </span>›</button></div></div>
   <div class="wbody">
 <section class="project" id="p05" aria-labelledby="t05">
   <div class="hero">
@@ -721,13 +720,13 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
 
 
 
-<div class="win book-win" id="w-book" role="dialog" aria-label="攝影誌 Outsider" style="--c:#942c2a">
-  <div class="tbar"><div class="lights"><button type="button" aria-label="關閉"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6l4.8 4.8M7.4 2.6L2.6 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="縮小到 Dock"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="放大"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2h4.4L2 6.4z M8 8H3.6L8 3.6z" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"/></svg></button></div><div class="ttl">Outsider｜攝影誌</div></div>
-  <div class="wbody"><iframe data-src="outsider.html" title="Outsider 攝影誌，可翻頁閱讀" allow="fullscreen" allowfullscreen></iframe></div>
+<div class="win book-win" id="w-book" role="dialog" aria-label="攝影小誌 Outsider" style="--c:#942c2a">
+  <div class="tbar"><div class="lights"><button type="button" aria-label="關閉"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6l4.8 4.8M7.4 2.6L2.6 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="縮小到 Dock"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" aria-label="放大"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2h4.4L2 6.4z M8 8H3.6L8 3.6z" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"/></svg></button></div><div class="ttl"><b>06</b>Outsider｜攝影小誌</div><div class="nav2"><button type="button" aria-label="Prev 上一件">‹<span> Prev</span></button><button type="button" aria-label="Back to 01 回到第一件">↺<span> Back to 01</span></button></div></div>
+  <div class="wbody"><iframe data-src="outsider.html" title="Outsider 攝影小誌，可翻頁閱讀" allow="fullscreen" allowfullscreen></iframe></div>
 </div>
 
 <nav class="dock" aria-label="Dock">
-  <button type="button" class="thumb" data-id="p01" data-n="01" style="--c:#3fb3b4;--img:url(thumb-01.webp)" aria-label="作品 01：解密科技寶藏"><span class="tip">01 解密科技寶藏</span></button><button type="button" class="thumb" data-id="p02" data-n="02" style="--c:#757cbb;--img:url(thumb-02.webp)" aria-label="作品 02：肺炎鏈球菌衛教"><span class="tip">02 肺炎鏈球菌衛教</span></button><button type="button" class="thumb" data-id="p03" data-n="03" style="--c:#d56262;--img:url(thumb-03.webp)" aria-label="作品 03：精英公關集團"><span class="tip">03 精英公關集團</span></button><button type="button" class="thumb" data-id="p04" data-n="04" style="--c:#2f9bca;--img:url(thumb-04.webp)" aria-label="作品 04：JERA"><span class="tip">04 JERA</span></button><button type="button" class="thumb" data-id="p05" data-n="05" style="--c:#e07aae;--img:url(thumb-05.webp)" aria-label="作品 05：閃尼月刊"><span class="tip">05 閃尼月刊</span></button><button type="button" class="thumb" data-id="book" data-n="06" style="--c:#f0955a;--img:url(book-cover.webp)" aria-label="作品 06：攝影誌 Outsider"><span class="tip">Outsider 攝影誌</span></button>
+  <button type="button" class="thumb" data-id="p01" data-n="01" style="--c:#3fb3b4;--img:url(thumb-01.webp)" aria-label="作品 01：解密科技寶藏"><span class="tip">01 解密科技寶藏</span></button><button type="button" class="thumb" data-id="p02" data-n="02" style="--c:#757cbb;--img:url(thumb-02.webp)" aria-label="作品 02：肺炎鏈球菌衛教"><span class="tip">02 肺炎鏈球菌衛教</span></button><button type="button" class="thumb" data-id="p03" data-n="03" style="--c:#d56262;--img:url(thumb-03.webp)" aria-label="作品 03：精英公關集團"><span class="tip">03 精英公關集團</span></button><button type="button" class="thumb" data-id="p04" data-n="04" style="--c:#2f9bca;--img:url(thumb-04.webp)" aria-label="作品 04：JERA"><span class="tip">04 JERA</span></button><button type="button" class="thumb" data-id="p05" data-n="05" style="--c:#e07aae;--img:url(thumb-05.webp)" aria-label="作品 05：閃尼月刊"><span class="tip">05 閃尼月刊</span></button><button type="button" class="thumb" data-id="book" data-n="06" style="--c:#f0955a;--img:url(book-cola.webp)" aria-label="作品 06：攝影小誌 Outsider"><span class="tip">06 Outsider</span></button>
   <span class="sep"></span>
   <button type="button" class="txt" data-id="resume" aria-label="Resume 履歷">📝<span class="tip">Resume</span></button>
 </nav>
@@ -802,7 +801,7 @@ function placeWin(w){
   w.style.width='';w.style.height='';
   const vw=innerWidth,top0=bar()+12,bot=innerHeight-70,availH=Math.max(240,bot-top0),TB=42;
   let W,H;
-  if($('.nav2',w)){const b=$('.wbody',w),sb=b.offsetWidth-b.clientWidth;W=Math.min(1120,vw-120,((availH-TB)*1.5+sb)*1.25);W=Math.max(360,W);H=Math.min(availH,Math.round((W-sb)/1.5+TB))}
+  if($('.nav2',w)&&!w.classList.contains('book-win')){const b=$('.wbody',w),sb=b.offsetWidth-b.clientWidth;W=Math.min(1120,vw-120,((availH-TB)*1.5+sb)*1.25);W=Math.max(360,W);H=Math.min(availH,Math.round((W-sb)/1.5+TB))}
   else{W=Math.min(w.offsetWidth,vw-60);H=availH}
   w.style.width=Math.round(W)+'px';w.style.height=H+'px';
   w.style.left=Math.max(0,Math.round((vw-W)/2))+'px';w.style.top=Math.round(top0+(availH-H)/2)+'px';w.dataset.placed=1;
@@ -814,6 +813,7 @@ function openWin(id,from){
     w.classList.add('open');
     if(!mob()&&!w.dataset.keep){
       placeWin(w);
+      if(pwins.includes(w))w.classList.add('max');
     }
     if(ic&&!RM){const r=ic.getBoundingClientRect(),wr=w.getBoundingClientRect();w.style.setProperty('--fx',(r.left+r.width/2-(wr.left+wr.width/2))+'px');w.style.setProperty('--fy',(r.top+r.height/2-(wr.top+wr.height/2))+'px')}
     delete w.dataset.keep;
@@ -828,7 +828,7 @@ function closeWin(w,min){
   const id=w.id.replace('w-',''),t=min?$(`.dock [data-id="${id}"]`):$(`.ico[data-id="${id}"]`);
   if(t&&!RM){const r=t.getBoundingClientRect(),wr=w.getBoundingClientRect();w.style.setProperty('--fx',(r.left+r.width/2-(wr.left+wr.width/2))+'px');w.style.setProperty('--fy',(r.top+r.height/2-(wr.top+wr.height/2))+'px')}
   w.classList.add('closing');
-  setTimeout(()=>{if(!min){$('.wbody',w).scrollTop=0;w.scrollTop=0}w.classList.remove('open','closing','front');if(!min){$(`.dock [data-id="${id}"]`)?.classList.remove('running')}
+  setTimeout(()=>{if(!min){$('.wbody',w).scrollTop=0;w.scrollTop=0;if(w.classList.contains('book-win')){w.dataset.cover=1;w.classList.remove('at-end')}}w.classList.remove('open','closing','front');if(!min){$(`.dock [data-id="${id}"]`)?.classList.remove('running')}
     const v=$('video',w);v&&v.pause();
     const top=wins.filter(x=>x.classList.contains('open')).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
     syncHas();if(top)front(top);history.replaceState(null,'',top?'#'+top.id.slice(2):location.pathname+location.search);
@@ -842,7 +842,7 @@ wins.forEach((w,i)=>{
   $('.tbar',w).addEventListener('dblclick',e=>{if(!e.target.closest('button'))w.classList.toggle('max')});
   if(!$('.nav2',w))return;i=pwins.indexOf(w);
   const [p,n]=$$('.nav2 button',w);
-  const go=j=>{const t=$('#w-'+ids[j]),mx=w.classList.contains('max');t.classList.toggle('max',mx);if(!mx&&!mob()){t.style.left=w.style.left;t.style.top=w.style.top;t.style.width=w.style.width;t.style.height=w.style.height;t.dataset.keep=1}closeWin(w);openWin(ids[j]);t.scrollTop=0;$$('.wbody',t).forEach(b=>b.scrollTop=0)};
+  const go=j=>{const t=$('#w-'+ids[j]),mx=w.classList.contains('max');t.classList.toggle('max',mx);if(!mx&&!mob()&&!t.classList.contains('book-win')&&!w.classList.contains('book-win')){t.style.left=w.style.left;t.style.top=w.style.top;t.style.width=w.style.width;t.style.height=w.style.height;t.dataset.keep=1}closeWin(w);openWin(ids[j]);t.scrollTop=0;if(t.classList.contains('book-win')){t.classList.remove('at-end');const fr=$('iframe',t);try{fr.contentWindow&&fr.contentWindow.postMessage({obCover:1},'*')}catch(_){}}$$('.wbody',t).forEach(b=>b.scrollTop=0)};
   p.onclick=()=>go((i+ids.length-1)%ids.length);
   n.onclick=()=>go((i+1)%ids.length);
   try{if(sessionStorage.getItem('looped'))document.body.classList.add('looped')}catch(_){}
@@ -890,7 +890,7 @@ const cb=$('#classic-body');
 function setMode(flat){
   document.body.classList.toggle('flat',flat);
   $$('[data-act="mode"]').forEach(b=>{if(b.classList.contains('mode')){b.textContent=flat?'回到桌面 🖥':'專案一次看 👀';b.setAttribute('aria-pressed',String(flat))}});
-  pwins.forEach(w=>{const s=$('#'+w.id.slice(2));if(flat){s.style.zoom='';s.style.width='';cb.appendChild(s)}else{$('.wbody',w).appendChild(s);fitZoom($('.wbody',w))}});
+  pwins.forEach(w=>{const s=$('#'+w.id.slice(2));if(!s)return;if(flat){s.style.zoom='';s.style.width='';cb.appendChild(s)}else{$('.wbody',w).appendChild(s);fitZoom($('.wbody',w))}});
   if(flat){scrollTo(0,0)}else{wins.forEach(w=>{if(!w.classList.contains('open'))$('video',w)?.pause()})}
 }
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.logo[data-act]')){e.preventDefault();e.target.click()}});
@@ -913,11 +913,8 @@ const h=location.hash.slice(1);if(ids.includes(h))setTimeout(()=>openWin(h),RM||
 <script>
 
 (()=>{const st=document.querySelector('.xmas .stage'),bi=st&&st.querySelector('img');if(st){const r=()=>st.classList.add('ready');if(!bi||bi.complete)r();else{bi.addEventListener('load',r);bi.addEventListener('error',r)}}})();
-(()=>{const v=document.querySelector('.xmas .screen'),b=document.querySelector('.xmas .sound');if(!v||!b)return;
-const t=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});}b.textContent=v.muted?'🔇 點擊開啟聲音':'🔊 點擊關閉聲音';b.setAttribute('aria-pressed',String(!v.muted));};
-v.addEventListener('click',t);b.addEventListener('click',t);
-const lb=()=>{b.textContent=v.muted?'🔇 點擊開啟聲音':'🔊 點擊關閉聲音';b.setAttribute('aria-pressed',String(!v.muted))};
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}else{v.pause();v.muted=true;lb()}}),{threshold:0}).observe(document.querySelector('.xmas'));})();
+(()=>{const v=document.querySelector('.xmas .screen');if(!v)return;v.muted=true;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}else v.pause()}),{threshold:0}).observe(document.querySelector('.xmas'));})();
 
 
 
@@ -929,7 +926,9 @@ if(!('IntersectionObserver' in window)){ps.forEach(p=>p.classList.add('on'));ret
 const io=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;if(e.intersectionRatio>=.6||(e.isIntersecting&&e.boundingClientRect.height>e.rootBounds?.height*.6)){if(!p.classList.contains('on')){p.classList.add('on');count(p,true)}}else if(e.intersectionRatio===0){p.classList.remove('on');count(p,false)}}),{threshold:[0,.6]});
 ps.forEach(p=>io.observe(p));})();
 
-(()=>{const w=document.getElementById('w-book'),f=w&&w.querySelector('iframe');if(!f)return;const ld=()=>{if(!f.src&&w.classList.contains('open'))f.src=f.dataset.src};new MutationObserver(ld).observe(w,{attributes:true,attributeFilter:['class']});ld()})();
+(()=>{const w=document.getElementById('w-book'),f=w&&w.querySelector('iframe');if(!f)return;const ld=()=>{if(!w.classList.contains('open'))return;if(!f.src)f.src=f.dataset.src;else if(w.dataset.cover){delete w.dataset.cover;try{f.contentWindow.postMessage({obCover:1},'*')}catch(_){}}};new MutationObserver(ld).observe(w,{attributes:true,attributeFilter:['class']});ld()})();
+
+addEventListener('message',e=>{if(e.data&&'obEnd' in e.data){const w=document.getElementById('w-book');if(w&&e.source===w.querySelector('iframe').contentWindow)w.classList.toggle('at-end',!!e.data.obEnd)}});
 </script>
 </body>
 </html>
